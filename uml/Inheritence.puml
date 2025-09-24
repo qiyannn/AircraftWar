@@ -47,24 +47,23 @@ class HeroAircraft {
 
 AbstractAircraft <|-- HeroAircraft
 
-class BaseEnemy {
-    + BaseEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
-    + forward():void
 
-}
 
 class MobEnemy {
-
+ + BaseEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
 }
-BaseEnemy <|-- MobEnemy
+AbstractAircraft <|-- MobEnemy
 
 class EliteEnemy {
+ + BaseEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
     # BuffChance:int
     # BuffType :int
     + shoot():List<BaseBullet>
 }
 
-BaseEnemy <|-- EliteEnemy
+AbstractAircraft <|-- EliteEnemy
 
 
 abstract class BaseBullet
@@ -92,18 +91,19 @@ AbstractFlyingObject <|-- AbstractAircraft
 AbstractFlyingObject <|-- BaseBullet
 
 
-class BaseBuff{
-    ```````······......
+abstract class BaseBuff{
+ +BecomeEffective()
 }
 
 class HealBuff{
-
++BecomeEffective()
 }
 class BombBuff{
-
++BecomeEffective()
 }
 class FireSupplyBuff{
-
+#HeroAircraft:hero
++BecomeEffective()
 }
 
 AbstractFlyingObject <|--  BaseBuff

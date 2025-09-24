@@ -1,8 +1,13 @@
 package edu.hitsz.application;
 
 
+import edu.hitsz.aircraft.EliteEnemy;
 import edu.hitsz.aircraft.HeroAircraft;
 import edu.hitsz.aircraft.MobEnemy;
+import edu.hitsz.buff.BaseBuff;
+import edu.hitsz.buff.BombBuff;
+import edu.hitsz.buff.FireSupplyBuff;
+import edu.hitsz.buff.HealBuff;
 import edu.hitsz.bullet.EnemyBullet;
 import edu.hitsz.bullet.HeroBullet;
 
@@ -32,7 +37,10 @@ public class ImageManager {
     public static BufferedImage HERO_BULLET_IMAGE;
     public static BufferedImage ENEMY_BULLET_IMAGE;
     public static BufferedImage MOB_ENEMY_IMAGE;
-
+    public static BufferedImage ELITE_ENEMY_IMAGE;
+    public static BufferedImage HEAL_BUFF;
+    public static BufferedImage BOMB_BUFF;
+    public static BufferedImage FIRE_SUPPLY_BUFF;
     static {
         try {
 
@@ -42,11 +50,20 @@ public class ImageManager {
             MOB_ENEMY_IMAGE = ImageIO.read(new FileInputStream("src/images/mob.png"));
             HERO_BULLET_IMAGE = ImageIO.read(new FileInputStream("src/images/bullet_hero.png"));
             ENEMY_BULLET_IMAGE = ImageIO.read(new FileInputStream("src/images/bullet_enemy.png"));
+            ELITE_ENEMY_IMAGE = ImageIO.read(new FileInputStream("src/images/elite.png"));
+            HEAL_BUFF = ImageIO.read(new FileInputStream("src/images/prop_blood.png"));
+            BOMB_BUFF = ImageIO.read(new FileInputStream("src/images/prop_bomb.png"));
+            FIRE_SUPPLY_BUFF = ImageIO.read(new FileInputStream("src/images/prop_bullet.png"));
+
 
             CLASSNAME_IMAGE_MAP.put(HeroAircraft.class.getName(), HERO_IMAGE);
             CLASSNAME_IMAGE_MAP.put(MobEnemy.class.getName(), MOB_ENEMY_IMAGE);
             CLASSNAME_IMAGE_MAP.put(HeroBullet.class.getName(), HERO_BULLET_IMAGE);
             CLASSNAME_IMAGE_MAP.put(EnemyBullet.class.getName(), ENEMY_BULLET_IMAGE);
+            CLASSNAME_IMAGE_MAP.put(EliteEnemy.class.getName(), ELITE_ENEMY_IMAGE);
+            CLASSNAME_IMAGE_MAP.put(HealBuff.class.getName(),  HEAL_BUFF);
+            CLASSNAME_IMAGE_MAP.put(BombBuff.class.getName(), BOMB_BUFF);
+            CLASSNAME_IMAGE_MAP.put(FireSupplyBuff.class.getName(),  FIRE_SUPPLY_BUFF);
 
         } catch (IOException e) {
             e.printStackTrace();

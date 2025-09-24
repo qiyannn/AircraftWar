@@ -65,5 +65,12 @@ public class HeroAircraft extends AbstractAircraft {
         }
         return res;
     }
+    public void healLife(int plusHP){
+        if((this.hp + plusHP)<this.maxHp){
+            this.hp += plusHP;
+        }else{
+            this.hp = this.maxHp;
+        }
 
+    }
 }
