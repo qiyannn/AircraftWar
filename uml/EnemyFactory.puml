@@ -1,0 +1,47 @@
+@startuml
+' 敌机工厂模式
+
+abstract class EnemyFactory {
+    + {abstract} createEnemy(): AbstractAircraft
+}
+
+class MobFactory {
+    + createEnemy(): AbstractAircraft
+}
+
+class EliteFactory {
+    + createEnemy(): AbstractAircraft
+}
+
+abstract class AbstractAircraft {
+    # maxHp: int
+    # hp: int
+    + AbstractAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    + decreaseHp(int decrease): void
+    + getHp(): int
+    + {abstract} shoot(): List<BaseBullet>
+}
+
+class MobEnemy {
+    + MobEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward(): void
+}
+
+class EliteEnemy {
+    + EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward(): void
+    + shoot(): List<BaseBullet>
+}
+
+' 继承关系
+EnemyFactory <|-- MobFactory
+EnemyFactory <|-- EliteFactory
+
+' 工厂创建关系
+MobFactory ..> MobEnemy : creates
+EliteFactory ..> EliteEnemy : creates
+
+' 敌机继承关系
+AbstractAircraft <|-- MobEnemy
+AbstractAircraft <|-- EliteEnemy
+@enduml

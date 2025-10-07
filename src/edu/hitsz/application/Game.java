@@ -1,10 +1,7 @@
 package edu.hitsz.application;
 
 import edu.hitsz.aircraft.*;
-import edu.hitsz.buff.BaseBuff;
-import edu.hitsz.buff.BombBuff;
-import edu.hitsz.buff.FireSupplyBuff;
-import edu.hitsz.buff.HealBuff;
+import edu.hitsz.buff.*;
 import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.basic.AbstractFlyingObject;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
@@ -34,7 +31,11 @@ public class Game extends JPanel {
      * 时间间隔(ms)，控制刷新频率
      */
     private int timeInterval = 40;
-
+    private final HealFactory healFactory;
+    private final BombFactory bombFactory;
+    private final FireSupplyFactory fireSupplyFactory;
+    private final MobFactory mobFactory;
+    private final EliteFactory eliteFactory;
     private final HeroAircraft heroAircraft;
     private final List<AbstractAircraft> enemyAircrafts;
     private final List<BaseBullet> heroBullets;
@@ -67,11 +68,12 @@ public class Game extends JPanel {
     private boolean gameOverFlag = false;
 
     public Game() {
-        heroAircraft = new HeroAircraft(
-                Main.WINDOW_WIDTH / 2,
-                Main.WINDOW_HEIGHT - ImageManager.HERO_IMAGE.getHeight() ,
-                0, 0, 300);
-
+        heroAircraft = HeroAircraft.getInstance();
+        fireSupplyFactory = FireSupplyFactory.getInstance();
+        bombFactory = BombFactory.getInstance();
+        healFactory = HealFactory.getInstance();
+        eliteFactory = EliteFactory.getInstance();
+        mobFactory = MobFactory.getInstance();
         enemyAircrafts = new LinkedList<>();
         heroBullets = new LinkedList<>();
         enemyBullets = new LinkedList<>();
@@ -108,13 +110,13 @@ public class Game extends JPanel {
 
                 if (enemyAircrafts.size() < enemyMaxNumber) {
                     if(Math.random()>0.7){
-                        enemyAircrafts.add(new EliteEnemy( (int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
+                        enemyAircrafts.add(eliteFactory.createEnemy((int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
                                 (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
                                 0,
                                 10,
                                 60));
                     }else {
-                        enemyAircrafts.add(new MobEnemy(
+                        enemyAircrafts.add(mobFactory.createEnemy(
                                 (int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
                                 (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
                                 0,
@@ -250,13 +252,14 @@ public class Game extends JPanel {
                             score += 20;
                             double rand = Math.random();
 
-                            if (rand > 0.5) {
-                                if (rand > 0.84) {
-                                    buffs.add(new BombBuff(enemyAircraft.getLocationX(), enemyAircraft.getLocationY(), 0, enemyAircraft.getSpeedY()));
-                                } else if (rand > 0.67) {
-                                    buffs.add(new HealBuff(enemyAircraft.getLocationX(), enemyAircraft.getLocationY(), 0, enemyAircraft.getSpeedY(), heroAircraft));
+                            if (rand > 0.1) {
+                                if (rand > 0.7) {
+                                    buffs.add(bombFactory.createBuff(enemyAircraft.getLocationX(), enemyAircraft.getLocationY(), 0, enemyAircraft.getSpeedY()));
+
+                                } else if (rand > 0.4) {
+                                    buffs.add(healFactory.createBuff(enemyAircraft.getLocationX(), enemyAircraft.getLocationY(), 0, enemyAircraft.getSpeedY()));
                                 } else {
-                                    buffs.add(new FireSupplyBuff(enemyAircraft.getLocationX(), enemyAircraft.getLocationY(), 0, enemyAircraft.getSpeedY()));
+                                    buffs.add(fireSupplyFactory.createBuff(enemyAircraft.getLocationX(), enemyAircraft.getLocationY(), 0, enemyAircraft.getSpeedY()));
                                 }
 
                             }

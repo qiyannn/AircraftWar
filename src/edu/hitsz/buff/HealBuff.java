@@ -5,11 +5,10 @@ import edu.hitsz.aircraft.HeroAircraft;
 
 public class HealBuff extends BaseBuff{
 
-    HeroAircraft hero ;
+    HeroAircraft hero = HeroAircraft.getInstance() ;
 
-    public HealBuff(int locationX, int locationY, int speedX, int speedY, HeroAircraft hero) {
+    public HealBuff(int locationX, int locationY, int speedX, int speedY) {
         super(locationX, locationY, speedX, speedY);
-        this.hero = hero;
     }
 
     @Override

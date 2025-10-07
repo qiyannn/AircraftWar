@@ -1,0 +1,51 @@
+@startuml
+' 道具工厂模式
+
+abstract class BuffFactory {
+    + {abstract} createBuff(): BaseBuff
+}
+
+class BombFactory {
+    + createBuff(): BaseBuff
+}
+
+class HealFactory {
+    + createBuff(): BaseBuff
+}
+
+class FireSupplyFactory {
+    + createBuff(): BaseBuff
+}
+
+abstract class BaseBuff {
+    + {abstract} BecomeEffective(): void
+}
+
+class BombBuff {
+    + BecomeEffective(): void
+}
+
+class HealBuff {
+    + BecomeEffective(): void
+}
+
+class FireSupplyBuff {
+    - hero: HeroAircraft
+    + BecomeEffective(): void
+}
+
+' 继承关系
+BuffFactory <|-- BombFactory
+BuffFactory <|-- HealFactory
+BuffFactory <|-- FireSupplyFactory
+
+' 工厂创建关系
+BombFactory ..> BombBuff : creates
+HealFactory ..> HealBuff : creates
+FireSupplyFactory ..> FireSupplyBuff : creates
+
+' 道具继承关系
+BaseBuff <|-- BombBuff
+BaseBuff <|-- HealBuff
+BaseBuff <|-- FireSupplyBuff
+@enduml
