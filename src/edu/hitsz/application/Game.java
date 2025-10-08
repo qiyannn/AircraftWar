@@ -35,6 +35,8 @@ public class Game extends JPanel {
     private final BombFactory bombFactory;
     private final FireSupplyFactory fireSupplyFactory;
     private final MobFactory mobFactory;
+    private final ElitePlusFactory elitePlusFactory;
+    private final BossFactory bossFactory;
     private final EliteFactory eliteFactory;
     private final HeroAircraft heroAircraft;
     private final List<AbstractAircraft> enemyAircrafts;
@@ -54,13 +56,15 @@ public class Game extends JPanel {
      * 当前时刻
      */
     private int time = 0;
-
+    private boolean bossFlag = false;
     /**
      * 周期（ms)
      * 指示子弹的发射、敌机的产生频率
      */
     private int cycleDuration = 600;
     private int cycleTime = 0;
+
+    private int bossCreateScore =0;
 
     /**
      * 游戏结束标志
@@ -74,6 +78,8 @@ public class Game extends JPanel {
         healFactory = HealFactory.getInstance();
         eliteFactory = EliteFactory.getInstance();
         mobFactory = MobFactory.getInstance();
+        bossFactory = BossFactory.getInstance();
+        elitePlusFactory = ElitePlusFactory.getInstance();
         enemyAircrafts = new LinkedList<>();
         heroBullets = new LinkedList<>();
         enemyBullets = new LinkedList<>();
@@ -107,6 +113,25 @@ public class Game extends JPanel {
             if (timeCountAndNewCycleJudge()) {
                 System.out.println(time);
                 // 新敌机产生
+
+                //超级精英产生
+                if(time%1000==0){
+                    enemyAircrafts.add(elitePlusFactory.createEnemy((int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
+                            (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
+                            2,
+                            5,
+                            60));
+                }
+                //Boss产生
+                if(this.bossCreateScore > 300  && this.score!=0 && !bossFlag){//代改，判断条件很粗糙
+                    bossCreateScore -=300;
+                    enemyAircrafts.add(bossFactory.createEnemy((int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
+                            (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
+                            1,
+                            0,
+                            150));
+                    bossFlag = true;
+                }
 
                 if (enemyAircrafts.size() < enemyMaxNumber) {
                     if(Math.random()>0.7){
@@ -179,8 +204,8 @@ public class Game extends JPanel {
     }
 
     private void shootAction() {
-        for(AbstractAircraft eliteEnemy : enemyAircrafts) {
-            enemyBullets.addAll(eliteEnemy.shoot());
+        for(AbstractAircraft enemy : enemyAircrafts) {
+            enemyBullets.addAll(enemy.shoot());
         }
         // 英雄射击
         heroBullets.addAll(heroAircraft.shoot());
@@ -246,26 +271,33 @@ public class Game extends JPanel {
                     enemyAircraft.decreaseHp(bullet.getPower());
                     bullet.vanish();
                     if (enemyAircraft.notValid()) {
+                        if(enemyAircraft instanceof Boss){
+                            score += 50;
+                            bossCreateScore +=50;
+                            bossFlag = false;
+                            for(int i = -1;i<2;i++){
+                                randomCreateOneBuff(enemyAircraft.getLocationX()+100*i, enemyAircraft.getLocationY(), 0, 5);
 
-                        if (enemyAircraft instanceof EliteEnemy) {
-                            // elite enemy 获得分数，产生道具补给
-                            score += 20;
-                            double rand = Math.random();
-
-                            if (rand > 0.1) {
-                                if (rand > 0.7) {
-                                    buffs.add(bombFactory.createBuff(enemyAircraft.getLocationX(), enemyAircraft.getLocationY(), 0, enemyAircraft.getSpeedY()));
-
-                                } else if (rand > 0.4) {
-                                    buffs.add(healFactory.createBuff(enemyAircraft.getLocationX(), enemyAircraft.getLocationY(), 0, enemyAircraft.getSpeedY()));
-                                } else {
-                                    buffs.add(fireSupplyFactory.createBuff(enemyAircraft.getLocationX(), enemyAircraft.getLocationY(), 0, enemyAircraft.getSpeedY()));
-                                }
+                            }
+                        }
+                        else if (enemyAircraft instanceof ElitePlus){
+                            score += 30;
+                            bossCreateScore +=30;
+                            randomCreateOneBuff(enemyAircraft.getLocationX(), enemyAircraft.getLocationY(), 0, enemyAircraft.getSpeedY());
 
                             }
 
+                        else if (enemyAircraft instanceof EliteEnemy) {
+                            // elite enemy 获得分数，产生道具补给
+                            score += 20;
+                            bossCreateScore +=20;
+
+                            randomCreateOneBuff(enemyAircraft.getLocationX(), enemyAircraft.getLocationY(), 0, enemyAircraft.getSpeedY());
+
+
                         }else {
                                 score += 10;
+                            bossCreateScore +=10;
                             }
 
                     }
@@ -370,5 +402,20 @@ public class Game extends JPanel {
         g.drawString("LIFE:" + this.heroAircraft.getHp(), x, y);
     }
 
+    private void randomCreateOneBuff(int x,int y,int sx,int sy){
+        double rand = Math.random();
+
+        if (rand > 0.1) {
+            if (rand > 0.7) {
+                buffs.add(bombFactory.createBuff(x,y,sx,sy));
+
+            } else if (rand > 0.4) {
+                buffs.add(healFactory.createBuff(x,y,sx,sy));
+            } else {
+                buffs.add(fireSupplyFactory.createBuff(x,y,sx,sy));
+            }
+        }
+
+    }
 
 }

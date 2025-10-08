@@ -17,7 +17,7 @@ public class HeroAircraft extends AbstractAircraft {
     private static HeroAircraft instance = new HeroAircraft(
             Main.WINDOW_WIDTH / 2,
             Main.WINDOW_HEIGHT - ImageManager.HERO_IMAGE.getHeight() ,
-            0, 0, 1000);
+            0, 0, 10000);
 
     public static HeroAircraft getInstance() {
         return instance;

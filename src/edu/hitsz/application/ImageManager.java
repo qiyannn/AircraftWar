@@ -1,9 +1,7 @@
 package edu.hitsz.application;
 
 
-import edu.hitsz.aircraft.EliteEnemy;
-import edu.hitsz.aircraft.HeroAircraft;
-import edu.hitsz.aircraft.MobEnemy;
+import edu.hitsz.aircraft.*;
 import edu.hitsz.buff.BaseBuff;
 import edu.hitsz.buff.BombBuff;
 import edu.hitsz.buff.FireSupplyBuff;
@@ -41,6 +39,8 @@ public class ImageManager {
     public static BufferedImage HEAL_BUFF;
     public static BufferedImage BOMB_BUFF;
     public static BufferedImage FIRE_SUPPLY_BUFF;
+    public static BufferedImage ELITE_PLUS_IMAGE;
+    public static BufferedImage BOSS_IMAGE;
     static {
         try {
 
@@ -54,14 +54,17 @@ public class ImageManager {
             HEAL_BUFF = ImageIO.read(new FileInputStream("src/images/prop_blood.png"));
             BOMB_BUFF = ImageIO.read(new FileInputStream("src/images/prop_bomb.png"));
             FIRE_SUPPLY_BUFF = ImageIO.read(new FileInputStream("src/images/prop_bullet.png"));
-
+            ELITE_PLUS_IMAGE = ImageIO.read(new FileInputStream("src/images/elitePlus.png"));
+            BOSS_IMAGE = ImageIO.read(new FileInputStream("src/images/boss.png"));
 
             CLASSNAME_IMAGE_MAP.put(HeroAircraft.class.getName(), HERO_IMAGE);
             CLASSNAME_IMAGE_MAP.put(MobEnemy.class.getName(), MOB_ENEMY_IMAGE);
             CLASSNAME_IMAGE_MAP.put(HeroBullet.class.getName(), HERO_BULLET_IMAGE);
             CLASSNAME_IMAGE_MAP.put(EnemyBullet.class.getName(), ENEMY_BULLET_IMAGE);
             CLASSNAME_IMAGE_MAP.put(EliteEnemy.class.getName(), ELITE_ENEMY_IMAGE);
+            CLASSNAME_IMAGE_MAP.put(ElitePlus.class.getName(), ELITE_PLUS_IMAGE);
             CLASSNAME_IMAGE_MAP.put(HealBuff.class.getName(),  HEAL_BUFF);
+            CLASSNAME_IMAGE_MAP.put(Boss.class.getName(),  BOSS_IMAGE);
             CLASSNAME_IMAGE_MAP.put(BombBuff.class.getName(), BOMB_BUFF);
             CLASSNAME_IMAGE_MAP.put(FireSupplyBuff.class.getName(),  FIRE_SUPPLY_BUFF);
 
