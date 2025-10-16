@@ -1,0 +1,48 @@
+@startuml
+'title: Record 数据访问模块类图
+
+interface RecordDao {
+    + doAdd(record: Record): void
+    + doDelete(rank: int): void
+    + getAllRecords(): List<Record>
+    + findByRank(rank: int): void
+    + updateRanks(): void
+    + printRecordsToTerminal(): void
+    + printRecordsToFile(): void
+    + loadRecordsFromFile(): void
+}
+
+class Record {
+    - score: int
+    - gamerName: String
+    - rank: int
+    - time: LocalDateTime
+
+    + Record(score: int, gamerName: String, rank: int, time: LocalDateTime)
+    + getScore(): int
+    + getGamerName(): String
+    + getRank(): int
+    + setRank(rank: int): void
+    + getTime(): LocalDateTime
+}
+
+class RecordDaoImpl {
+    - records: List<Record>
+
+    + RecordDaoImpl()
+    + doAdd(record: Record): void
+    + doDelete(rank: int): void
+    + getAllRecords(): List<Record>
+    + findByRank(rank: int): void
+    + updateRanks(): void
+    + printRecordsToTerminal(): void
+    + printRecordsToFile(): void
+    + loadRecordsFromFile(): void
+    - getRecord(line: String): Record
+}
+
+RecordDao <|.. RecordDaoImpl
+RecordDaoImpl *--> Record
+
+@enduml
+

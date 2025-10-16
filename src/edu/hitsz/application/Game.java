@@ -4,11 +4,16 @@ import edu.hitsz.aircraft.*;
 import edu.hitsz.buff.*;
 import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.basic.AbstractFlyingObject;
+import edu.hitsz.data.Record;
+import edu.hitsz.data.RecordDao;
+import edu.hitsz.data.RecordDaoImpl;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.List;
 import java.util.concurrent.*;
@@ -34,6 +39,7 @@ public class Game extends JPanel {
     private final HealFactory healFactory;
     private final BombFactory bombFactory;
     private final FireSupplyFactory fireSupplyFactory;
+    private final SuperFireSupplyFactory superFireSupplyFactory;
     private final MobFactory mobFactory;
     private final ElitePlusFactory elitePlusFactory;
     private final BossFactory bossFactory;
@@ -43,6 +49,9 @@ public class Game extends JPanel {
     private final List<BaseBullet> heroBullets;
     private final List<BaseBullet> enemyBullets;
     private final List<BaseBuff> buffs;
+
+
+    RecordDao recordDao = new RecordDaoImpl();
     /**
      * 屏幕中出现的敌机最大数量
      */
@@ -80,10 +89,14 @@ public class Game extends JPanel {
         mobFactory = MobFactory.getInstance();
         bossFactory = BossFactory.getInstance();
         elitePlusFactory = ElitePlusFactory.getInstance();
+        superFireSupplyFactory = SuperFireSupplyFactory.getInstance();
         enemyAircrafts = new LinkedList<>();
         heroBullets = new LinkedList<>();
         enemyBullets = new LinkedList<>();
         buffs = new LinkedList<>();
+        try {recordDao.loadRecordsFromFile();} catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
         /**
          * Scheduled 线程池，用于定时任务调度
@@ -176,6 +189,19 @@ public class Game extends JPanel {
                 executorService.shutdown();
                 gameOverFlag = true;
                 System.out.println("Game Over!");
+
+                Record record = new Record(score,"HTY",1, LocalDateTime.now());
+                recordDao.doAdd(record);
+                recordDao.updateRanks();
+
+
+                try {
+                    recordDao.printRecordsToFile();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+
+                recordDao.printRecordsToTerminal();
             }
 
         };
@@ -406,13 +432,16 @@ public class Game extends JPanel {
         double rand = Math.random();
 
         if (rand > 0.1) {
-            if (rand > 0.7) {
+            if (rand > 0.8) {
                 buffs.add(bombFactory.createBuff(x,y,sx,sy));
 
-            } else if (rand > 0.4) {
+            } else if (rand > 0.6) {
                 buffs.add(healFactory.createBuff(x,y,sx,sy));
-            } else {
+            } else if(rand >0.4){
                 buffs.add(fireSupplyFactory.createBuff(x,y,sx,sy));
+            }
+            else{
+                buffs.add(superFireSupplyFactory.createBuff(x,y,sx,sy));
             }
         }
 

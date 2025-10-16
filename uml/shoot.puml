@@ -1,0 +1,53 @@
+@startuml
+interface AbstractShoot {
+    + List<BaseBullet> shoot(AbstractAircraft aircraft)
+}
+
+class StraightShoot {
+    - int direction
+    - int shootNum
+    + List<BaseBullet> shoot(AbstractAircraft aircraft)
+}
+
+class ScatterShoot {
+    - int direction
+    - int shootNum
+    + List<BaseBullet> shoot(AbstractAircraft aircraft)
+}
+
+class CircleShoot {
+    - int shootNum
+    + List<BaseBullet> shoot(AbstractAircraft aircraft)
+}
+
+AbstractShoot <|.. StraightShoot
+AbstractShoot <|.. ScatterShoot
+AbstractShoot <|.. CircleShoot
+
+class AbstractAircraft {
+    + int getLocationX()
+    + int getLocationY()
+    + int getSpeedY()
+    + int power
+}
+
+class BaseBullet
+class HeroBullet
+class EnemyBullet
+class Boss
+class EliteEnemy
+class ElitePlus
+
+BaseBullet <|-- HeroBullet
+BaseBullet <|-- EnemyBullet
+AbstractAircraft <|-- Boss
+AbstractAircraft <|-- EliteEnemy
+AbstractAircraft <|-- ElitePlus
+
+StraightShoot --> AbstractAircraft
+ScatterShoot --> AbstractAircraft
+CircleShoot --> AbstractAircraft
+StraightShoot --> BaseBullet
+ScatterShoot --> BaseBullet
+CircleShoot --> BaseBullet
+@enduml
