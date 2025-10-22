@@ -5,6 +5,9 @@ import edu.hitsz.aircraft.HeroAircraft;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
+import static edu.hitsz.ConstantDefine.WINDOW_HEIGHT;
+import static edu.hitsz.ConstantDefine.WINDOW_WIDTH;
+
 /**
  * 英雄机控制类
  * 监听鼠标，控制英雄机的移动
@@ -26,7 +29,8 @@ public class HeroController {
                 super.mouseDragged(e);
                 int x = e.getX();
                 int y = e.getY();
-                if ( x<0 || x>Main.WINDOW_WIDTH || y<0 || y>Main.WINDOW_HEIGHT){
+
+                if ( x<0 || x>WINDOW_WIDTH || y<0 || y>WINDOW_HEIGHT){
                     // 防止超出边界
                     return;
                 }

@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static edu.hitsz.ConstantDefine.WINDOW_HEIGHT;
+import static edu.hitsz.ConstantDefine.WINDOW_WIDTH;
 import static org.junit.jupiter.api.Assertions.*;
 
 class HeroAircraftTest {
@@ -24,8 +26,8 @@ class HeroAircraftTest {
         HeroAircraft instance1 = HeroAircraft.getInstance();
         HeroAircraft instance2 = HeroAircraft.getInstance();
         assertSame(instance1, instance2);
-        assertEquals(Main.WINDOW_WIDTH / 2, hero.getLocationX());
-        assertEquals(Main.WINDOW_HEIGHT - ImageManager.HERO_IMAGE.getHeight(), hero.getLocationY());
+        assertEquals(WINDOW_WIDTH / 2, hero.getLocationX());
+        assertEquals(WINDOW_HEIGHT - ImageManager.HERO_IMAGE.getHeight(), hero.getLocationY());
         assertEquals(1000, hero.getHp());
     }
 

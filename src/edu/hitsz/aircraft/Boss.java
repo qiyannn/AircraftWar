@@ -9,6 +9,8 @@ import edu.hitsz.shoot.CircleShoot;
 import java.util.LinkedList;
 import java.util.List;
 
+import static edu.hitsz.ConstantDefine.WINDOW_HEIGHT;
+
 public  class Boss extends AbstractAircraft{
     /**
      * 子弹一次发射数量
@@ -32,7 +34,7 @@ public  class Boss extends AbstractAircraft{
     public void forward() {
         super.forward();
         // 判定 y 轴向下飞行出界
-        if (locationY >= Main.WINDOW_HEIGHT) {
+        if (locationY >= WINDOW_HEIGHT) {
             vanish();
         }
     }

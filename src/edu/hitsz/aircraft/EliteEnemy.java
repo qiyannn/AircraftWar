@@ -9,6 +9,8 @@ import edu.hitsz.shoot.AbstractShoot;
 import java.util.LinkedList;
 import java.util.List;
 
+import static edu.hitsz.ConstantDefine.WINDOW_HEIGHT;
+
 public class EliteEnemy extends AbstractAircraft{
 
     /**
@@ -36,7 +38,7 @@ public class EliteEnemy extends AbstractAircraft{
     public void forward() {
         super.forward();
         // 判定 y 轴向下飞行出界
-        if (locationY >= Main.WINDOW_HEIGHT ) {
+        if (locationY >= WINDOW_HEIGHT ) {
             vanish();
         }
     }

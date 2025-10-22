@@ -30,6 +30,9 @@ public class Record {
     public void setRank(int rank) {
         this.rank = rank;
     }
+    public void setName(String str) {
+        this.gamerName = str;
+    }
 
     public LocalDateTime getTime() {
         return time;

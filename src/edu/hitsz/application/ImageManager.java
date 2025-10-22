@@ -12,6 +12,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * 综合管理图片的加载，访问
@@ -73,7 +74,22 @@ public class ImageManager {
             System.exit(-1);
         }
     }
+    public static void bgChange(String mode){
+        if(Objects.equals(mode, "Normal")){
+            try {
+                BACKGROUND_IMAGE = ImageIO.read(new FileInputStream("src/images/bg2.jpg"));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }else if(Objects.equals(mode, "Hard")){
+            try {
+                BACKGROUND_IMAGE = ImageIO.read(new FileInputStream("src/images/bg3.jpg"));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
 
+    }
     public static BufferedImage get(String className){
         return CLASSNAME_IMAGE_MAP.get(className);
     }

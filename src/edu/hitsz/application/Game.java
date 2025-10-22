@@ -1,5 +1,9 @@
 package edu.hitsz.application;
 
+import edu.hitsz.AddRecordComfirm;
+import edu.hitsz.DeleteRecordComfirm;
+import edu.hitsz.RecordTable;
+import edu.hitsz.StartPanel;
 import edu.hitsz.aircraft.*;
 import edu.hitsz.buff.*;
 import edu.hitsz.bullet.BaseBullet;
@@ -18,6 +22,9 @@ import java.util.*;
 import java.util.List;
 import java.util.concurrent.*;
 
+import static edu.hitsz.ConstantDefine.WINDOW_HEIGHT;
+import static edu.hitsz.ConstantDefine.WINDOW_WIDTH;
+
 /**
  * 游戏主面板，游戏启动
  *
@@ -26,7 +33,7 @@ import java.util.concurrent.*;
 public class Game extends JPanel {
 
     private int backGroundTop = 0;
-
+    String mode = null;
     /**
      * Scheduled 线程池，用于任务调度
      */
@@ -80,7 +87,7 @@ public class Game extends JPanel {
      */
     private boolean gameOverFlag = false;
 
-    public Game() {
+    public Game(String mode) {
         heroAircraft = HeroAircraft.getInstance();
         fireSupplyFactory = FireSupplyFactory.getInstance();
         bombFactory = BombFactory.getInstance();
@@ -94,6 +101,8 @@ public class Game extends JPanel {
         heroBullets = new LinkedList<>();
         enemyBullets = new LinkedList<>();
         buffs = new LinkedList<>();
+        this.mode = mode;
+        ImageManager.bgChange(mode);
         try {recordDao.loadRecordsFromFile();} catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -129,8 +138,8 @@ public class Game extends JPanel {
 
                 //超级精英产生
                 if(time%1000==0){
-                    enemyAircrafts.add(elitePlusFactory.createEnemy((int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
-                            (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
+                    enemyAircrafts.add(elitePlusFactory.createEnemy((int) (Math.random() * (WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
+                            (int) (Math.random() * WINDOW_HEIGHT * 0.05),
                             2,
                             5,
                             60));
@@ -138,8 +147,8 @@ public class Game extends JPanel {
                 //Boss产生
                 if(this.bossCreateScore > 300  && this.score!=0 && !bossFlag){//代改，判断条件很粗糙
                     bossCreateScore -=300;
-                    enemyAircrafts.add(bossFactory.createEnemy((int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
-                            (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
+                    enemyAircrafts.add(bossFactory.createEnemy((int) (Math.random() * (WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
+                            (int) (Math.random() * WINDOW_HEIGHT * 0.05),
                             1,
                             0,
                             150));
@@ -148,15 +157,15 @@ public class Game extends JPanel {
 
                 if (enemyAircrafts.size() < enemyMaxNumber) {
                     if(Math.random()>0.7){
-                        enemyAircrafts.add(eliteFactory.createEnemy((int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
-                                (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
+                        enemyAircrafts.add(eliteFactory.createEnemy((int) (Math.random() * (WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
+                                (int) (Math.random() * WINDOW_HEIGHT * 0.05),
                                 0,
                                 10,
                                 60));
                     }else {
                         enemyAircrafts.add(mobFactory.createEnemy(
-                                (int) (Math.random() * (Main.WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
-                                (int) (Math.random() * Main.WINDOW_HEIGHT * 0.05),
+                                (int) (Math.random() * (WINDOW_WIDTH - ImageManager.MOB_ENEMY_IMAGE.getWidth())),
+                                (int) (Math.random() * WINDOW_HEIGHT * 0.05),
                                 0,
                                 10,
                                 30
@@ -190,9 +199,9 @@ public class Game extends JPanel {
                 gameOverFlag = true;
                 System.out.println("Game Over!");
 
-                Record record = new Record(score,"HTY",1, LocalDateTime.now());
-                recordDao.doAdd(record);
-                recordDao.updateRanks();
+                Record record = new Record(score,null,1, LocalDateTime.now());
+                //recordDao.doAdd(record);
+               // recordDao.updateRanks();
 
 
                 try {
@@ -202,6 +211,41 @@ public class Game extends JPanel {
                 }
 
                 recordDao.printRecordsToTerminal();
+
+                Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+
+
+                RecordTable scoreTableFrame = null;
+                try {
+                    scoreTableFrame = new RecordTable("ScoreTable", mode);
+                    scoreTableFrame.setContentPane(scoreTableFrame.RecordTable);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+                scoreTableFrame.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+                scoreTableFrame.setResizable(false);
+                scoreTableFrame.setBounds(((int) screenSize.getWidth() - WINDOW_WIDTH) / 2, 0,
+                        WINDOW_WIDTH, WINDOW_HEIGHT);
+                scoreTableFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                scoreTableFrame.setVisible(true);
+
+
+                AddRecordComfirm addFrame = new AddRecordComfirm(record,scoreTableFrame);
+
+                addFrame.setName("请选择其中一项：");
+                // 设置窗口大小（缩小一点）
+
+                addFrame.setSize((int) (WINDOW_WIDTH * 0.8), WINDOW_HEIGHT / 4);
+
+                // 不允许用户调整大小
+                addFrame.setResizable(false);
+
+                // 窗口居中
+                addFrame.setLocationRelativeTo(null);
+                addFrame.setJMenuBar(null);
+                addFrame.setVisible(true);
+                addFrame.setContentPane(addFrame.AddRecordComfirm);
+
             }
 
         };
@@ -383,10 +427,10 @@ public class Game extends JPanel {
         super.paint(g);
 
         // 绘制背景,图片滚动
-        g.drawImage(ImageManager.BACKGROUND_IMAGE, 0, this.backGroundTop - Main.WINDOW_HEIGHT, null);
+        g.drawImage(ImageManager.BACKGROUND_IMAGE, 0, this.backGroundTop - WINDOW_HEIGHT, null);
         g.drawImage(ImageManager.BACKGROUND_IMAGE, 0, this.backGroundTop, null);
         this.backGroundTop += 1;
-        if (this.backGroundTop == Main.WINDOW_HEIGHT) {
+        if (this.backGroundTop == WINDOW_HEIGHT) {
             this.backGroundTop = 0;
         }
 

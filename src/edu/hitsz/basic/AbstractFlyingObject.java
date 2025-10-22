@@ -6,6 +6,8 @@ import edu.hitsz.application.Main;
 
 import java.awt.image.BufferedImage;
 
+import static edu.hitsz.ConstantDefine.WINDOW_WIDTH;
+
 /**
  * 可飞行对象的父类
  *
@@ -77,7 +79,7 @@ public abstract class   AbstractFlyingObject {
     public void forward() {
         locationX += speedX;
         locationY += speedY;
-        if (locationX <= 0 || locationX >= Main.WINDOW_WIDTH) {
+        if (locationX <= 0 || locationX >= WINDOW_WIDTH) {
             // 横向超出边界后反向
             speedX = -speedX;
         }
