@@ -19,16 +19,22 @@ public class RecordDaoImpl implements RecordDao{
     }
 
     @Override
-    public void doDelete(int rank){
-        for(Record item:records){
-            if(item.getRank()==rank){
-                records.remove(item);
-                System.out.println("Delete Record:rank["+rank+"]");
-                return;
-            }
+    public void doDelete(int index) {
+        if (index < 0 || index >= records.size()) {
+            System.out.println("Index out of range: " + index);
+            return;
         }
-        System.out.println("Cannot find this rank!");
+        Record removed = records.remove(index);
+        System.out.println("Delete Record: rank[" + removed.getRank() + "], name[" + removed.getGamerName() + "]");
+        // 重新整理名次并持久化（可选）
+        updateRanks();
+        try {
+            printRecordsToFile();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
+
 
     @Override
     public void findByRank(int rank){

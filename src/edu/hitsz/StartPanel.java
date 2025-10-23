@@ -1,5 +1,6 @@
 package edu.hitsz;
 
+import edu.hitsz.application.ConstantDefine;
 import edu.hitsz.application.Game;
 
 import javax.swing.*;
@@ -22,7 +23,9 @@ public class StartPanel {
                 frame.setContentPane(game);
                 frame.revalidate();
                 frame.repaint();
+                ConstantDefine.openMusic = OpenMusic();
                 game.action();
+
             }
         });
         normalbutton.addActionListener(new ActionListener() {
@@ -33,7 +36,9 @@ public class StartPanel {
                 frame.setContentPane(game);
                 frame.revalidate();
                 frame.repaint();
+                ConstantDefine.openMusic = OpenMusic();
                 game.action();
+
             }
         });
         hardbutton.addActionListener(new ActionListener() {
@@ -44,10 +49,15 @@ public class StartPanel {
                 frame.setContentPane(game);
                 frame.revalidate();
                 frame.repaint();
+                ConstantDefine.openMusic = OpenMusic();
                 game.action();
+
             }
         });
     }
-
+public boolean OpenMusic(){
+    String selectedValue = (String) soundSwitch.getSelectedItem();
+    return "开".equals(selectedValue) ;
+}
 
 }

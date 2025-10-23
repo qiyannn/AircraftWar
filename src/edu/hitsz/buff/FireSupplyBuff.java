@@ -1,6 +1,7 @@
 package edu.hitsz.buff;
 
 import edu.hitsz.aircraft.HeroAircraft;
+import edu.hitsz.application.MusicThread;
 import edu.hitsz.shoot.ScatterShoot;
 
 public class FireSupplyBuff extends BaseBuff{
@@ -14,5 +15,7 @@ public class FireSupplyBuff extends BaseBuff{
 
         System.out.println("FireSupply active!");
         hero.changeShootStrategy(new ScatterShoot());
+        new MusicThread("src/videos/get_supply.wav").start();
+    hero.activateFire();
     }
 }

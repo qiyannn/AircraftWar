@@ -1,15 +1,14 @@
 package edu.hitsz.aircraft;
 
 import edu.hitsz.application.ImageManager;
-import edu.hitsz.application.Main;
 import edu.hitsz.bullet.BaseBullet;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static edu.hitsz.ConstantDefine.WINDOW_HEIGHT;
-import static edu.hitsz.ConstantDefine.WINDOW_WIDTH;
+import static edu.hitsz.application.ConstantDefine.WINDOW_HEIGHT;
+import static edu.hitsz.application.ConstantDefine.WINDOW_WIDTH;
 import static org.junit.jupiter.api.Assertions.*;
 
 class HeroAircraftTest {

@@ -1,15 +1,11 @@
 package edu.hitsz.aircraft;
 
-import edu.hitsz.application.Main;
 import edu.hitsz.bullet.BaseBullet;
-import edu.hitsz.bullet.EnemyBullet;
 import edu.hitsz.shoot.AbstractShoot;
-import edu.hitsz.shoot.CircleShoot;
 
-import java.util.LinkedList;
 import java.util.List;
 
-import static edu.hitsz.ConstantDefine.WINDOW_HEIGHT;
+import static edu.hitsz.application.ConstantDefine.WINDOW_HEIGHT;
 
 public  class Boss extends AbstractAircraft{
     /**

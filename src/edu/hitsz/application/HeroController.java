@@ -5,8 +5,8 @@ import edu.hitsz.aircraft.HeroAircraft;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import static edu.hitsz.ConstantDefine.WINDOW_HEIGHT;
-import static edu.hitsz.ConstantDefine.WINDOW_WIDTH;
+import static edu.hitsz.application.ConstantDefine.WINDOW_HEIGHT;
+import static edu.hitsz.application.ConstantDefine.WINDOW_WIDTH;
 
 /**
  * 英雄机控制类

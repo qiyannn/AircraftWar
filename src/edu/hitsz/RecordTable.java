@@ -3,17 +3,15 @@ package edu.hitsz;
 import edu.hitsz.data.Record;
 import edu.hitsz.data.RecordDaoImpl;
 
-import javax.imageio.IIOException;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.util.List;
 
-import static edu.hitsz.ConstantDefine.WINDOW_HEIGHT;
-import static edu.hitsz.ConstantDefine.WINDOW_WIDTH;
+import static edu.hitsz.application.ConstantDefine.WINDOW_HEIGHT;
+import static edu.hitsz.application.ConstantDefine.WINDOW_WIDTH;
 
 public class RecordTable extends JFrame {
     private JTable table1;

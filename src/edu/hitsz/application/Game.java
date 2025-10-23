@@ -1,9 +1,7 @@
 package edu.hitsz.application;
 
 import edu.hitsz.AddRecordComfirm;
-import edu.hitsz.DeleteRecordComfirm;
 import edu.hitsz.RecordTable;
-import edu.hitsz.StartPanel;
 import edu.hitsz.aircraft.*;
 import edu.hitsz.buff.*;
 import edu.hitsz.bullet.BaseBullet;
@@ -22,8 +20,8 @@ import java.util.*;
 import java.util.List;
 import java.util.concurrent.*;
 
-import static edu.hitsz.ConstantDefine.WINDOW_HEIGHT;
-import static edu.hitsz.ConstantDefine.WINDOW_WIDTH;
+import static edu.hitsz.application.ConstantDefine.WINDOW_HEIGHT;
+import static edu.hitsz.application.ConstantDefine.WINDOW_WIDTH;
 
 /**
  * 游戏主面板，游戏启动
@@ -34,6 +32,8 @@ public class Game extends JPanel {
 
     private int backGroundTop = 0;
     String mode = null;
+    MusicThread bgm = new MusicThread("src/videos/bgm.wav");
+    MusicThread boss_bgm = new MusicThread("src/videos/bgm_boss.wav");
     /**
      * Scheduled 线程池，用于任务调度
      */
@@ -125,6 +125,9 @@ public class Game extends JPanel {
      */
     public void action() {
 
+                bgm.setLoop(true);
+                bgm.start();
+
         // 定时任务：绘制、对象产生、碰撞判定、击毁及结束判定
         Runnable task = () -> {
 
@@ -153,6 +156,10 @@ public class Game extends JPanel {
                             0,
                             150));
                     bossFlag = true;
+                    bgm.stopMusic();
+                    boss_bgm = new MusicThread("src/videos/bgm_boss.wav");
+                    boss_bgm.setLoop(true);
+                    boss_bgm.start();
                 }
 
                 if (enemyAircrafts.size() < enemyMaxNumber) {
@@ -198,7 +205,9 @@ public class Game extends JPanel {
                 executorService.shutdown();
                 gameOverFlag = true;
                 System.out.println("Game Over!");
-
+                new MusicThread("src/videos/game_over.wav").start();
+                bgm.stopMusic();
+                boss_bgm.stopMusic();
                 Record record = new Record(score,null,1, LocalDateTime.now());
                 //recordDao.doAdd(record);
                // recordDao.updateRanks();
@@ -319,6 +328,7 @@ public class Game extends JPanel {
             if (heroAircraft.crash(bullet)) {
                 // 敌机撞击到英雄机子弹
                 // 敌机损失一定生命值
+
                 heroAircraft.decreaseHp(bullet.getPower());
                 bullet.vanish();
             }
@@ -339,9 +349,15 @@ public class Game extends JPanel {
                     // 敌机撞击到英雄机子弹
                     // 敌机损失一定生命值
                     enemyAircraft.decreaseHp(bullet.getPower());
+                    new MusicThread("src/videos/bullet_hit.wav").start();
                     bullet.vanish();
                     if (enemyAircraft.notValid()) {
                         if(enemyAircraft instanceof Boss){
+                            boss_bgm.stopMusic();
+                            bgm = new MusicThread("src/videos/bgm.wav");
+                            bgm.setLoop(true);
+                            bgm.start();
+
                             score += 50;
                             bossCreateScore +=50;
                             bossFlag = false;

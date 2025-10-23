@@ -5,8 +5,8 @@ import edu.hitsz.StartPanel;
 import javax.swing.*;
 import java.awt.*;
 
-import static edu.hitsz.ConstantDefine.WINDOW_HEIGHT;
-import static edu.hitsz.ConstantDefine.WINDOW_WIDTH;
+import static edu.hitsz.application.ConstantDefine.WINDOW_HEIGHT;
+import static edu.hitsz.application.ConstantDefine.WINDOW_WIDTH;
 
 /**
  * 程序入口

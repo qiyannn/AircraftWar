@@ -1,10 +1,9 @@
 package edu.hitsz.bullet;
 
-import edu.hitsz.application.Main;
 import edu.hitsz.basic.AbstractFlyingObject;
 
-import static edu.hitsz.ConstantDefine.WINDOW_HEIGHT;
-import static edu.hitsz.ConstantDefine.WINDOW_WIDTH;
+import static edu.hitsz.application.ConstantDefine.WINDOW_HEIGHT;
+import static edu.hitsz.application.ConstantDefine.WINDOW_WIDTH;
 
 /**
  * 子弹类。
